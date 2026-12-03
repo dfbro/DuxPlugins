@@ -1,0 +1,71 @@
+"""Contract tests for the minimal DMS Media Player desktop adapter."""
+
+import json
+import unittest
+from pathlib import Path
+
+
+DUXPLUGINS_ROOT = Path(__file__).resolve().parents[1]
+PLUGIN_ROOT = DUXPLUGINS_ROOT / "MediaPlayer-Widget"
+MANIFEST_PATH = PLUGIN_ROOT / "plugin.json"
+
+
+class MediaPlayerPluginManifestTests(unittest.TestCase):
+    def load_manifest(self):
+        self.assertTrue(MANIFEST_PATH.is_file(), "MediaPlayer-Widget/plugin.json must exist")
+        return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+
+    def resolve_plugin_path(self, relative_path):
+        self.assertIsInstance(relative_path, str)
+        self.assertTrue(relative_path.startswith("./"))
+        resolved = (PLUGIN_ROOT / relative_path[2:]).resolve()
+        self.assertTrue(
+            resolved.is_relative_to(PLUGIN_ROOT.resolve()),
+            "Manifest paths must stay inside the plugin directory",
+        )
+        self.assertTrue(resolved.is_file(), f"Manifest target does not exist: {relative_path}")
+        return resolved
+
+    def test_manifest_declares_the_desktop_plugin_identity(self):
+        manifest = self.load_manifest()
+
+        self.assertEqual(manifest["id"], "desktopMediaPlayer")
+        self.assertEqual(manifest["type"], "desktop")
+        self.assertEqual(manifest["name"], "Media Player Desktop Widget")
+        self.assertEqual(manifest["version"], "0.3.0")
+
+    def test_manifest_component_and_settings_paths_resolve(self):
+        manifest = self.load_manifest()
+
+        self.resolve_plugin_path(manifest["component"])
+        self.resolve_plugin_path(manifest["settings"])
+
+    def test_settings_permissions_are_declared(self):
+        manifest = self.load_manifest()
+
+        self.assertIn("settings_read", manifest["permissions"])
+        self.assertIn("settings_write", manifest["permissions"])
+
+    def test_plugin_uses_installed_dms_media_tab_without_bundled_media_sources(self):
+        component = (PLUGIN_ROOT / "MediaPlayerDesktopWidget.qml").read_text(encoding="utf-8")
+
+        self.assertTrue((PLUGIN_ROOT / "MediaPlayerDesktopSettings.qml").is_file())
+        self.assertIn("import qs.Modules.DDash", component)
+        self.assertIn("MediaPlayerTab {", component)
+        self.assertFalse((PLUGIN_ROOT / "Media").exists())
+        self.assertFalse((PLUGIN_ROOT / "MediaPlayerDesktopTab.qml").exists())
+
+    def test_card_settings_are_instance_scoped_and_background_only(self):
+        settings = (PLUGIN_ROOT / "MediaPlayerDesktopSettings.qml").read_text(encoding="utf-8")
+        component = (PLUGIN_ROOT / "MediaPlayerDesktopWidget.qml").read_text(encoding="utf-8")
+
+        self.assertIn('settingKey: "cardOpacity"', settings)
+        self.assertIn('settingKey: "cardCornerRadius"', settings)
+        self.assertIn("Theme.withAlpha(Theme.hostSurface, root.cardOpacity)", component)
+        self.assertIn("radius: root.cardCornerRadius", component)
+        self.assertIn("MediaPlayerTab {", component)
+        self.assertNotIn("opacity: root.cardOpacity", component)
+
+
+if __name__ == "__main__":
+    unittest.main()

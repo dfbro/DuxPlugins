@@ -1,0 +1,20 @@
+{
+  "id": "desktopCalendar",
+  "name": "Calendar Desktop Widget",
+  "description": "Month calendar with DMS calendar events and task markers",
+  "version": "0.1.1",
+  "author": "DuxPlugins",
+  "type": "desktop",
+  "capabilities": [
+    "desktop-widget",
+    "calendar"
+  ],
+  "component": "./CalendarDesktopWidget.qml",
+  "settings": "./CalendarDesktopSettings.qml",
+  "icon": "calendar_month",
+  "requires_dms": ">=2.2.0",
+  "permissions": [
+    "settings_read",
+    "settings_write"
+  ]
+}

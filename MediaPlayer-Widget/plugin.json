@@ -1,0 +1,20 @@
+{
+  "id": "desktopMediaPlayer",
+  "name": "Media Player Desktop Widget",
+  "description": "Dashboard media player on the desktop with a configurable background card",
+  "version": "0.3.0",
+  "author": "DuxPlugins",
+  "type": "desktop",
+  "capabilities": [
+    "desktop-widget",
+    "media-player"
+  ],
+  "component": "./MediaPlayerDesktopWidget.qml",
+  "settings": "./MediaPlayerDesktopSettings.qml",
+  "icon": "music_note",
+  "requires_dms": ">=2.2.0",
+  "permissions": [
+    "settings_read",
+    "settings_write"
+  ]
+}

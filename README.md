@@ -1,0 +1,90 @@
+# DuxPlugins
+
+Manually installable desktop widgets for Dux Modular Shell (DMS).
+
+## Media Player Desktop Widget
+
+The widget hosts DMS's **installed** `MediaPlayerTab` component directly. It does not bundle or copy the Dashboard media presentation QML. MPRIS playback, Bento/Material layout, artwork, lyrics, controls, accent colours, and Dashboard media options therefore come from the installed DMS version and follow its runtime updates.
+
+**Requirements:** DMS `>=2.2.0`. The local machine used while preparing this plugin reports `dms (git) v2.2-5958`.
+
+**Plugin version:** `0.3.0`.
+
+### Manual installation
+
+Run these commands from the workspace root (`~/workspace`):
+
+```sh
+mkdir -p ~/.config/dms/plugins/MediaPlayer-Widget
+rm -rf ~/.config/dms/plugins/MediaPlayer-Widget/Media \
+  ~/.config/dms/plugins/MediaPlayer-Widget/MediaPlayerDesktopTab.qml \
+  ~/.config/dms/plugins/MediaPlayer-Widget/THIRD_PARTY_NOTICES.md
+cp -a DuxPlugins/MediaPlayer-Widget/. ~/.config/dms/plugins/MediaPlayer-Widget/
+dms restart
+```
+
+The widget is desktop-only. After DMS restarts, enter desktop widget edit mode, open the desktop widget library, and add **Media Player Desktop Widget**.
+
+The removal step above cleans up the old bundled v0.2.0 media snapshot. For future updates, the `rm -rf` step is not needed; run only the `cp -a` command and restart DMS. Only the small plugin wrapper and settings component are installed; the actual player UI is loaded dynamically from DMS.
+
+### Card settings
+
+Open this widget's settings from desktop widget edit mode. The settings are stored per widget instance.
+
+- **Card opacity:** 0–100%. This changes only the background rectangle, not the opacity of the player, text, controls, artwork, or lyrics.
+- **Card corner radius:** 0–48 px.
+
+The card uses `Theme.hostSurface`, so its colour follows the current DMS desktop/interface theme. Its opacity and radius are local to this widget instance.
+
+### Required DMS transparency mode
+
+The installed DMS `MediaPlayerTab` owns its own Bento/Material surface. DMS intentionally makes those foreground surfaces fully transparent when background blur is enabled and **Foreground layers** is disabled. That lets this plugin's card show behind the player while all player content stays at full opacity.
+
+Enable background blur and turn off **Foreground layers** in **DMS Settings → Theme → Surfaces → Foreground layers**. The Card opacity slider then controls the visible background card independently.
+
+This uses the existing DMS transparency behavior; the plugin does not patch Dashboard QML or change global DMS settings itself. With foreground layers enabled, DMS draws its normal opaque media surface over the card.
+
+### Shared behavior
+
+- **Player style:** Bento/Material follows Dashboard > Media > Player style.
+- **Accent:** follows the active DMS/Dashboard media accent setting, including Album Art Accent when enabled there.
+- **Playback:** previous, play/pause, next, seek, volume, and player selection use the installed DMS MPRIS and audio services.
+- **Lyrics:** lyrics availability, providers, and smooth-lyrics behavior use the installed DMS lyrics service and Dashboard media settings.
+- **Artwork:** album artwork remains inside the player. The Dashboard album-art backdrop is disabled for this desktop instance so it does not replace the desktop card.
+- **Empty state:** when no MPRIS player is active, the installed Dashboard media tab provides its normal empty state.
+
+Because the player UI is imported from the installed DMS module, updates to Bento/Material presentation and media controls follow DMS upgrades without maintaining a local snapshot.
+
+### Runtime verification
+
+After manual installation, verify:
+
+1. The widget appears in the desktop widget library and can be added.
+2. With blur enabled and Foreground layers disabled, the card is visible behind the player.
+3. Card opacity changes from 0%, 50%, 80%, to 100% without fading controls or text.
+4. Card corner radius changes from 0 to 48 px and updates the background.
+5. Dashboard Player style changes between Bento and Material and the desktop widget follows.
+6. Dashboard Album Art Accent changes are reflected in the desktop player.
+7. Previous, play/pause, next, seek, volume, and player selection work.
+8. Lyrics and the empty-player state behave as they do in Dashboard.
+9. Resize, edit, hide, remove, and re-add the widget without stale UI state.
+
+### Known verification boundary
+
+The Python contract tests validate the plugin manifest, settings component, and direct import of the installed DMS media tab. No standalone `qmllint` is available on the workstation, so actual plugin loading and visual behavior must be checked in the running DMS session after manual installation.
+
+## Calendar Desktop Widget
+
+The Calendar widget hosts the installed Dashboard `CalendarOverviewCard`, `CalendarEventDetail`, and `CalendarEventEditor`; it does not copy the Dashboard calendar source. Month navigation, event markers, event editing, task behavior, backend selection, and locale therefore follow the installed DMS implementation. It adds per-widget Card opacity (0–100%) and corner radius (0–48 px). Current plugin version: `0.1.1`.
+
+### Manual installation
+
+Run from the workspace root (`~/workspace`):
+
+```sh
+mkdir -p ~/.config/dms/plugins/Calendar-Widget
+cp -a DuxPlugins/Calendar-Widget/. ~/.config/dms/plugins/Calendar-Widget/
+dms restart
+```
+
+After restart, add **Calendar Desktop Widget** from the desktop widget library. For details and runtime checks, see `DuxPlugins/Calendar-Widget/README.md`.
