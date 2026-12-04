@@ -93,6 +93,6 @@ cp -a Calendar-Widget/. "$HOME/.config/dms/plugins/Calendar-Widget/"
 dms restart
 ```
 
-After restart, add **Calendar Desktop Widget** from the desktop widget library. For details and runtime checks, see `DuxPlugins/Calendar-Widget/README.md`.
+After restart, add **Calendar Desktop Widget** from the desktop widget library. For details and runtime checks, see `Calendar-Widget/README.md` from the repository root.
 
 The `Calendar-Widget/.` source path copies the directory's **contents** into DMS's plugin directory. Do not use `cp -a Calendar-Widget/ .../Calendar-Widget/` when that destination already exists: that copies the directory itself and creates an unwanted nested `Calendar-Widget/Calendar-Widget/`.
