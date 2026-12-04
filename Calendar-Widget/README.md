@@ -11,17 +11,18 @@ A manually installable DMS desktop calendar. The widget hosts the installed DMS 
 
 ## Manual installation
 
-Run from the workspace root (`~/workspace`):
+Run from the **repository root** (`~/workspace/DuxPlugins`), not from inside `Calendar-Widget/`:
 
-```sh
-mkdir -p ~/.config/dms/plugins/Calendar-Widget
-cp -a DuxPlugins/Calendar-Widget/. ~/.config/dms/plugins/Calendar-Widget/
+```fish
+cd ~/workspace/DuxPlugins
+mkdir -p "$HOME/.config/dms/plugins/Calendar-Widget"
+cp -a Calendar-Widget/. "$HOME/.config/dms/plugins/Calendar-Widget/"
 dms restart
 ```
 
 After restart, open desktop widget edit mode, open the desktop widget library, and add **Calendar Desktop Widget**.
 
-To update later, run the same `cp -a` command and restart DMS.
+To update later, run the same `cp -a` command and restart DMS. The `/.` suffix copies the **contents** of the source directory and prevents an extra nested `Calendar-Widget/Calendar-Widget/` level. Do not copy the source folder into itself or into the repository's `Calendar-Widget/` directory.
 
 ## Features
 

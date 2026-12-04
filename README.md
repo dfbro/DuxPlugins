@@ -12,20 +12,21 @@ The widget hosts DMS's **installed** `MediaPlayerTab` component directly. It doe
 
 ### Manual installation
 
-Run these commands from the workspace root (`~/workspace`):
+Run the commands from the **repository root** (`~/workspace/DuxPlugins`), not from inside `MediaPlayer-Widget/`:
 
-```sh
-mkdir -p ~/.config/dms/plugins/MediaPlayer-Widget
-rm -rf ~/.config/dms/plugins/MediaPlayer-Widget/Media \
-  ~/.config/dms/plugins/MediaPlayer-Widget/MediaPlayerDesktopTab.qml \
-  ~/.config/dms/plugins/MediaPlayer-Widget/THIRD_PARTY_NOTICES.md
-cp -a DuxPlugins/MediaPlayer-Widget/. ~/.config/dms/plugins/MediaPlayer-Widget/
+```fish
+cd ~/workspace/DuxPlugins
+mkdir -p "$HOME/.config/dms/plugins/MediaPlayer-Widget"
+rm -rf "$HOME/.config/dms/plugins/MediaPlayer-Widget/Media" \
+  "$HOME/.config/dms/plugins/MediaPlayer-Widget/MediaPlayerDesktopTab.qml" \
+  "$HOME/.config/dms/plugins/MediaPlayer-Widget/THIRD_PARTY_NOTICES.md"
+cp -a MediaPlayer-Widget/. "$HOME/.config/dms/plugins/MediaPlayer-Widget/"
 dms restart
 ```
 
 The widget is desktop-only. After DMS restarts, enter desktop widget edit mode, open the desktop widget library, and add **Media Player Desktop Widget**.
 
-The removal step above cleans up the old bundled v0.2.0 media snapshot. For future updates, the `rm -rf` step is not needed; run only the `cp -a` command and restart DMS. Only the small plugin wrapper and settings component are installed; the actual player UI is loaded dynamically from DMS.
+The removal step above cleans up the old bundled v0.2.0 media snapshot. For future updates, the `rm -rf` step is not needed; run only the `cp -a` command and restart DMS. The source path ends in `/.` deliberately: it copies the **contents** of `MediaPlayer-Widget` into the DMS plugin directory, instead of creating a nested `MediaPlayer-Widget/MediaPlayer-Widget/` directory. Do not copy the source folder into the repository itself. Only the small plugin wrapper and settings component are installed; the actual player UI is loaded dynamically from DMS.
 
 ### Card settings
 
@@ -83,12 +84,15 @@ The Calendar widget inherits global DMS blur strength; there is no separate per-
 
 ### Manual installation
 
-Run from the workspace root (`~/workspace`):
+Run from the **repository root** (`~/workspace/DuxPlugins`), not from inside `Calendar-Widget/`:
 
-```sh
-mkdir -p ~/.config/dms/plugins/Calendar-Widget
-cp -a DuxPlugins/Calendar-Widget/. ~/.config/dms/plugins/Calendar-Widget/
+```fish
+cd ~/workspace/DuxPlugins
+mkdir -p "$HOME/.config/dms/plugins/Calendar-Widget"
+cp -a Calendar-Widget/. "$HOME/.config/dms/plugins/Calendar-Widget/"
 dms restart
 ```
 
 After restart, add **Calendar Desktop Widget** from the desktop widget library. For details and runtime checks, see `DuxPlugins/Calendar-Widget/README.md`.
+
+The `Calendar-Widget/.` source path copies the directory's **contents** into DMS's plugin directory. Do not use `cp -a Calendar-Widget/ .../Calendar-Widget/` when that destination already exists: that copies the directory itself and creates an unwanted nested `Calendar-Widget/Calendar-Widget/`.
