@@ -31,7 +31,7 @@ class CalendarPluginContractTests(unittest.TestCase):
         self.assertEqual(manifest["id"], "desktopCalendar")
         self.assertEqual(manifest["name"], "Calendar Desktop Widget")
         self.assertEqual(manifest["type"], "desktop")
-        self.assertEqual(manifest["version"], "0.1.1")
+        self.assertEqual(manifest["version"], "0.1.3")
         self.assertEqual(manifest["requires_dms"], ">=2.2.0")
         self.assertIn("desktop-widget", manifest["capabilities"])
         self.assertIn("calendar", manifest["capabilities"])
@@ -71,6 +71,20 @@ class CalendarPluginContractTests(unittest.TestCase):
         self.assertNotIn("opacity: root.cardOpacity", component)
         self.assertNotIn('import "../', component)
         self.assertFalse((PLUGIN_ROOT / "Media").exists())
+
+    def test_widget_registers_a_region_for_global_dms_blur(self):
+        component = (PLUGIN_ROOT / "CalendarDesktopWidget.qml").read_text(encoding="utf-8")
+
+        self.assertIn("import Quickshell", component)
+        self.assertIn("import qs.Services", component)
+        self.assertIn("import qs.Widgets", component)
+        self.assertIn("WindowBlur {", component)
+        self.assertIn("targetWindow: root.QsWindow.window", component)
+        self.assertIn("root.QsWindow.window.itemPosition(root)", component)
+        self.assertIn("blurEnabled: BlurService.enabled", component)
+        self.assertIn("blurWidth: root.width", component)
+        self.assertIn("blurHeight: root.height", component)
+        self.assertIn("blurRadius: root.cardCornerRadius", component)
 
 
 if __name__ == "__main__":

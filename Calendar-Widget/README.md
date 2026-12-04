@@ -2,7 +2,7 @@
 
 A manually installable DMS desktop calendar. The widget hosts the installed DMS Dashboard Calendar card and its event detail/editor components; it does not copy the calendar grid, event UI, or backend source.
 
-**Plugin version:** `0.1.1`.
+**Plugin version:** `0.1.3`.
 
 ## Requirements
 
@@ -29,11 +29,14 @@ To update later, run the same `cp -a` command and restart DMS.
 - Hosts the installed `CalendarEventDetail` and `CalendarEventEditor` in a small desktop overlay for opening and editing events.
 - Uses the DMS `CalendarService` for calendar backends, event loading, tasks and backend availability.
 - Supports per-widget Card opacity and corner radius. Opacity changes only the background rectangle; the Dashboard calendar card remains at full opacity.
+- Registers a compositor blur region on the containing Quickshell `QsWindow` and inherits the global DMS blur enabled/strength settings, matching the behavior of DMS bars.
 - The outer card colour follows `Theme.hostSurface`.
 
 ## Card transparency
 
-The installed Dashboard Calendar card uses DMS foreground-layer surfaces for some inner elements. If you want the desktop card to show through those surfaces while using background blur, enable background blur and disable **Foreground layers** under **DMS Settings → Theme → Surfaces**. The plugin does not change this global DMS setting.
+The widget registers its own `WindowBlur` region against `root.QsWindow.window`, using `QsWindow.itemPosition()` for window-relative coordinates. It follows global DMS blur enabled/strength settings. The installed Dashboard Calendar card uses DMS foreground-layer surfaces for some inner elements. If you want the desktop card to show through those surfaces, enable background blur and disable **Foreground layers** under **DMS Settings → Theme → Surfaces**. The plugin does not change this global DMS setting.
+
+There is no separate per-widget blur-strength slider because the compositor strength is global; Card opacity remains an independent per-widget setting.
 
 ## Runtime verification
 
@@ -44,8 +47,9 @@ The installed Dashboard Calendar card uses DMS foreground-layer surfaces for som
 5. Create or edit an event on a writable Dux Calendar backend.
 6. Complete/reorder tasks and add a task; confirm the installed DMS CalendarService handles it.
 7. Test the no-backend and Dux Calendar-not-running states.
-8. Change Card opacity and corner radius; confirm they affect only the background.
-9. Resize, edit, hide, remove, and re-add the widget.
+8. Change global DMS blur enabled/strength settings and confirm the widget follows them like the bar.
+9. Change Card opacity and corner radius; confirm they affect only the background.
+10. Resize, edit, hide, remove, and re-add the widget.
 
 ## Implementation
 

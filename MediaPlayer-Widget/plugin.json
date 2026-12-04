@@ -2,7 +2,7 @@
   "id": "desktopMediaPlayer",
   "name": "Media Player Desktop Widget",
   "description": "Dashboard media player on the desktop with a configurable background card",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "author": "DuxPlugins",
   "type": "desktop",
   "capabilities": [

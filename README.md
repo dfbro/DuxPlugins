@@ -8,7 +8,7 @@ The widget hosts DMS's **installed** `MediaPlayerTab` component directly. It doe
 
 **Requirements:** DMS `>=2.2.0`. The local machine used while preparing this plugin reports `dms (git) v2.2-5958`.
 
-**Plugin version:** `0.3.0`.
+**Plugin version:** `0.3.2`.
 
 ### Manual installation
 
@@ -40,9 +40,11 @@ The card uses `Theme.hostSurface`, so its colour follows the current DMS desktop
 
 The installed DMS `MediaPlayerTab` owns its own Bento/Material surface. DMS intentionally makes those foreground surfaces fully transparent when background blur is enabled and **Foreground layers** is disabled. That lets this plugin's card show behind the player while all player content stays at full opacity.
 
-Enable background blur and turn off **Foreground layers** in **DMS Settings → Theme → Surfaces → Foreground layers**. The Card opacity slider then controls the visible background card independently.
+The widget registers its own `WindowBlur` region against the containing Quickshell `QsWindow` (`root.QsWindow.window`). It follows the global DMS blur enable/strength settings (`BlurService.enabled` / `SettingsData.blurStrength`) just like DMS bars. Turn on background blur in DMS Settings. Turn off **Foreground layers** under **DMS Settings → Theme → Surfaces** if the installed Bento/Material foreground surface is covering the card.
 
-This uses the existing DMS transparency behavior; the plugin does not patch Dashboard QML or change global DMS settings itself. With foreground layers enabled, DMS draws its normal opaque media surface over the card.
+The plugin does not change global DMS settings itself. Blur strength remains global; the widget only registers its region and matching card radius. With foreground layers enabled, DMS may draw its normal opaque media surface over the card.
+
+There is no separate per-widget blur-strength slider: DMS exposes compositor blur strength globally, and this widget inherits that value. The existing Card opacity slider controls card tint/transparency, not compositor blur strength.
 
 ### Shared behavior
 
@@ -60,7 +62,7 @@ Because the player UI is imported from the installed DMS module, updates to Bent
 After manual installation, verify:
 
 1. The widget appears in the desktop widget library and can be added.
-2. With blur enabled and Foreground layers disabled, the card is visible behind the player.
+2. Change the global DMS blur setting/strength and confirm the widget follows it like the bar. With Foreground layers disabled, confirm the card is visible behind the player.
 3. Card opacity changes from 0%, 50%, 80%, to 100% without fading controls or text.
 4. Card corner radius changes from 0 to 48 px and updates the background.
 5. Dashboard Player style changes between Bento and Material and the desktop widget follows.
@@ -71,11 +73,13 @@ After manual installation, verify:
 
 ### Known verification boundary
 
-The Python contract tests validate the plugin manifest, settings component, and direct import of the installed DMS media tab. No standalone `qmllint` is available on the workstation, so actual plugin loading and visual behavior must be checked in the running DMS session after manual installation.
+The Python contract tests validate the plugin manifest, settings component, direct import of the installed DMS media tab, and the global `WindowBlur` region wiring. No standalone `qmllint` is available on the workstation, so actual plugin loading and visual behavior must be checked in the running DMS session after manual installation.
 
 ## Calendar Desktop Widget
 
-The Calendar widget hosts the installed Dashboard `CalendarOverviewCard`, `CalendarEventDetail`, and `CalendarEventEditor`; it does not copy the Dashboard calendar source. Month navigation, event markers, event editing, task behavior, backend selection, and locale therefore follow the installed DMS implementation. It adds per-widget Card opacity (0–100%) and corner radius (0–48 px). Current plugin version: `0.1.1`.
+The Calendar widget hosts the installed Dashboard `CalendarOverviewCard`, `CalendarEventDetail`, and `CalendarEventEditor`; it does not copy the Dashboard calendar source. Month navigation, event markers, event editing, task behavior, backend selection, and locale therefore follow the installed DMS implementation. It adds per-widget Card opacity (0–100%) and corner radius (0–48 px). It also registers a `WindowBlur` region against the containing Quickshell `QsWindow`, so global DMS blur settings apply to the widget. Current plugin version: `0.1.3`.
+
+The Calendar widget inherits global DMS blur strength; there is no separate per-widget blur-strength slider because the compositor setting is global.
 
 ### Manual installation
 

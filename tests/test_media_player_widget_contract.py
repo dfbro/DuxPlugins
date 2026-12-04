@@ -32,7 +32,7 @@ class MediaPlayerPluginManifestTests(unittest.TestCase):
         self.assertEqual(manifest["id"], "desktopMediaPlayer")
         self.assertEqual(manifest["type"], "desktop")
         self.assertEqual(manifest["name"], "Media Player Desktop Widget")
-        self.assertEqual(manifest["version"], "0.3.0")
+        self.assertEqual(manifest["version"], "0.3.2")
 
     def test_manifest_component_and_settings_paths_resolve(self):
         manifest = self.load_manifest()
@@ -54,6 +54,20 @@ class MediaPlayerPluginManifestTests(unittest.TestCase):
         self.assertIn("MediaPlayerTab {", component)
         self.assertFalse((PLUGIN_ROOT / "Media").exists())
         self.assertFalse((PLUGIN_ROOT / "MediaPlayerDesktopTab.qml").exists())
+
+    def test_widget_registers_a_region_for_global_dms_blur(self):
+        component = (PLUGIN_ROOT / "MediaPlayerDesktopWidget.qml").read_text(encoding="utf-8")
+
+        self.assertIn("import Quickshell", component)
+        self.assertIn("import qs.Services", component)
+        self.assertIn("import qs.Widgets", component)
+        self.assertIn("WindowBlur {", component)
+        self.assertIn("targetWindow: root.QsWindow.window", component)
+        self.assertIn("root.QsWindow.window.itemPosition(root)", component)
+        self.assertIn("blurEnabled: BlurService.enabled", component)
+        self.assertIn("blurWidth: root.width", component)
+        self.assertIn("blurHeight: root.height", component)
+        self.assertIn("blurRadius: root.cardCornerRadius", component)
 
     def test_card_settings_are_instance_scoped_and_background_only(self):
         settings = (PLUGIN_ROOT / "MediaPlayerDesktopSettings.qml").read_text(encoding="utf-8")

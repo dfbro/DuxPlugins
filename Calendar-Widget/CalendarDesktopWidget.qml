@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import qs.Common
 import qs.Services
 import qs.Modules.Plugins
@@ -27,6 +28,22 @@ DesktopPluginComponent {
     readonly property real cardCornerRadius: {
         const value = Number(pluginData.cardCornerRadius ?? Theme.cornerRadiusXL);
         return Math.max(0, Math.min(48, Number.isFinite(value) ? value : Theme.cornerRadiusXL));
+    }
+    readonly property point windowPosition: root.QsWindow.window
+        ? root.QsWindow.window.itemPosition(root)
+        : Qt.point(0, 0)
+
+    // Desktop plugins run in their own transparent PanelWindow. Register this
+    // window region so the compositor applies the same global blur as DMS bars.
+    WindowBlur {
+        targetWindow: root.QsWindow.window
+        blurEnabled: BlurService.enabled
+        surfaceColor: Theme.withAlpha(Theme.hostSurface, root.cardOpacity)
+        blurX: root.windowPosition.x
+        blurY: root.windowPosition.y
+        blurWidth: root.width
+        blurHeight: root.height
+        blurRadius: root.cardCornerRadius
     }
 
     readonly property bool canEditSelectedEvent: CalendarService.canCreateEvents
