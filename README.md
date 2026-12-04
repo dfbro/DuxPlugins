@@ -96,3 +96,20 @@ dms restart
 After restart, add **Calendar Desktop Widget** from the desktop widget library. For details and runtime checks, see `Calendar-Widget/README.md` from the repository root.
 
 The `Calendar-Widget/.` source path copies the directory's **contents** into DMS's plugin directory. Do not use `cp -a Calendar-Widget/ .../Calendar-Widget/` when that destination already exists: that copies the directory itself and creates an unwanted nested `Calendar-Widget/Calendar-Widget/`.
+
+## Task List Desktop Widget
+
+The Task List widget (v0.3.0) lists tasks from one Dux Calendar task list selected per widget instance. It supports a scrollable list, rounded-square accent + trigger, Add/Edit form, per-row Edit/Delete actions (Delete requires confirmation), mark done/undone, and drag reorder saved per widget instance. Completed tasks move to the bottom and use muted styling. Manual order is local to this widget and does not change Google Tasks / Dux Calendar ordering. The selected account and task list are configured in the widget settings; it does not use DMS's global default task list or local Planner JSON fallback. It inherits global DMS blur and has per-instance Card opacity (default 80%) and corner radius (default 28 px).
+
+Requirements: Dux Calendar must be installed/running with a writable task-capable account/list. DMS Settings → Time → Calendar should use the Dux Calendar backend (`dankcal` or `auto`) so the account/task-list metadata is available to widget settings. For Google accounts, the connected Dux Calendar account needs the Google Tasks API scope.
+
+Install from the repository root (`~/workspace/DuxPlugins`):
+
+```fish
+cd ~/workspace/DuxPlugins
+mkdir -p "$HOME/.config/dms/plugins/TaskList-Widget"
+cp -a TaskList-Widget/. "$HOME/.config/dms/plugins/TaskList-Widget/"
+dms restart
+```
+
+After restart, open desktop widget edit mode, add **Task List Desktop Widget**, and select the Account and Task list in its settings.

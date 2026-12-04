@@ -1,0 +1,20 @@
+{
+  "id": "desktopTaskList",
+  "name": "Task List Desktop Widget",
+  "description": "A per-instance task list backed by Dux Calendar task lists",
+  "version": "0.3.0",
+  "author": "DuxPlugins",
+  "type": "desktop",
+  "capabilities": [
+    "desktop-widget",
+    "task-list"
+  ],
+  "component": "./TaskListDesktopWidget.qml",
+  "settings": "./TaskListDesktopSettings.qml",
+  "icon": "checklist",
+  "requires_dms": ">=2.2.0",
+  "permissions": [
+    "settings_read",
+    "settings_write"
+  ]
+}
