@@ -457,14 +457,6 @@ DesktopPluginComponent {
             }
         }
 
-        DDivider {
-            id: taskDivider
-            width: parent.width
-            height: 1
-            color: Theme.outline
-            opacity: 0.35
-        }
-
         Column {
             id: infoSection
             width: parent.width
@@ -522,8 +514,8 @@ DesktopPluginComponent {
         DFlickable {
             id: taskScroller
             width: parent.width
-            height: Math.max(72, parent.height - headerRow.height - taskDivider.height
-                - infoSection.implicitHeight - taskForm.height - parent.spacing * 4)
+            height: Math.max(72, parent.height - headerRow.height
+                - infoSection.implicitHeight - taskForm.height - parent.spacing * 3)
             clip: true
             contentWidth: width
             contentHeight: taskRows.height

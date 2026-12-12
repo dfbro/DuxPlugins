@@ -74,7 +74,6 @@ Use installed DMS types and styling. Avoid forking or copying DMS QML.
 | DTextField | Add/edit input |
 | DActionButton / DIcon | Complete, edit, delete, refresh |
 | StateLayer / FocusRing | Row interactions and keyboard accessibility |
-| DDivider | List grouping and footer separation |
 | DFlickable | Independently scrollable task-list viewport with DMS scrollbar styling |
 
 CalendarOverviewCard.qml is a behavior reference, not a reusable exported task-list control. Its EventRow is a local component scoped to that file. Recompose a task row from the installed DMS primitives; do not import or copy the calendar grid and event card.
