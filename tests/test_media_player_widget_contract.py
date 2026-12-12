@@ -91,6 +91,16 @@ class MediaPlayerPluginManifestTests(unittest.TestCase):
         self.assertIn("MaterialChrome {", component)
         self.assertNotIn("opacity: root.cardOpacity", component)
 
+    def test_idle_state_keeps_a_theme_aware_card_surface_visible(self):
+        component = (PLUGIN_ROOT / "MediaPlayerDesktopWidget.qml").read_text(encoding="utf-8")
+
+        self.assertIn("Rectangle {\n        id: idleBackground", component)
+        self.assertIn("visible: root.idle", component)
+        self.assertIn("color: Theme.withAlpha(Theme.hostSurface, root.cardOpacity)", component)
+        self.assertIn("radius: root.cardCornerRadius", component)
+        self.assertIn("border.width: Theme.layerOutlineWidth", component)
+        self.assertIn("border.color: Theme.outlineMedium", component)
+
 
 if __name__ == "__main__":
     unittest.main()

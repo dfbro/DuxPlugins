@@ -268,6 +268,19 @@ DesktopPluginComponent {
         blurRadius: root.cardCornerRadius
     }
 
+    // MaterialChrome owns its own surface while a track is available. Keep the same
+    // theme-aware card surface when its Loader is inactive in the idle state.
+    Rectangle {
+        id: idleBackground
+        anchors.fill: parent
+        visible: root.idle
+        z: 0
+        radius: root.cardCornerRadius
+        color: Theme.withAlpha(Theme.hostSurface, root.cardOpacity)
+        border.width: Theme.layerOutlineWidth
+        border.color: Theme.outlineMedium
+    }
+
     Component {
         id: materialChrome
 
