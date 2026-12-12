@@ -46,12 +46,23 @@ class MediaPlayerPluginManifestTests(unittest.TestCase):
         self.assertIn("settings_read", manifest["permissions"])
         self.assertIn("settings_write", manifest["permissions"])
 
-    def test_plugin_uses_installed_dms_media_tab_without_bundled_media_sources(self):
+    def test_plugin_uses_native_material_chrome_without_dashboard_style_dependency(self):
         component = (PLUGIN_ROOT / "MediaPlayerDesktopWidget.qml").read_text(encoding="utf-8")
 
         self.assertTrue((PLUGIN_ROOT / "MediaPlayerDesktopSettings.qml").is_file())
-        self.assertIn("import qs.Modules.DDash", component)
-        self.assertIn("MediaPlayerTab {", component)
+        self.assertIn("import qs.Modules.DDash.Media", component)
+        self.assertIn("MaterialChrome {", component)
+        self.assertIn("MediaPresentation {", component)
+        self.assertIn("MediaEmptyState", component)
+        self.assertIn('DashRegistry.resolvedOptions("media")', component)
+        self.assertIn("property var activePlayer: MprisController.activePlayer", component)
+        self.assertIn("readonly property var presentation: mediaPresentation.current", component)
+        self.assertIn("function setVolume(ratio)", component)
+        self.assertIn("function toggleLyrics(opener)", component)
+        self.assertIn("surfaceColor: Theme.withAlpha(Theme.hostSurface, root.cardOpacity)", component)
+        self.assertIn("backdropRadius: root.cardCornerRadius", component)
+        self.assertNotIn("MediaPlayerTab {", component)
+        self.assertNotIn("playerStyle", component)
         self.assertFalse((PLUGIN_ROOT / "Media").exists())
         self.assertFalse((PLUGIN_ROOT / "MediaPlayerDesktopTab.qml").exists())
 
@@ -76,8 +87,8 @@ class MediaPlayerPluginManifestTests(unittest.TestCase):
         self.assertIn('settingKey: "cardOpacity"', settings)
         self.assertIn('settingKey: "cardCornerRadius"', settings)
         self.assertIn("Theme.withAlpha(Theme.hostSurface, root.cardOpacity)", component)
-        self.assertIn("radius: root.cardCornerRadius", component)
-        self.assertIn("MediaPlayerTab {", component)
+        self.assertIn("backdropRadius: root.cardCornerRadius", component)
+        self.assertIn("MaterialChrome {", component)
         self.assertNotIn("opacity: root.cardOpacity", component)
 
 
